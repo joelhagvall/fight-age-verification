@@ -1,0 +1,36 @@
+# Fight Age Verification
+
+> Campaign and public information resource explaining mandatory online age verification and ID check proposals in the EU, Sweden, and internationally, with primary sources and editable email templates for contacting decision-makers. Maintained by Joel Hägvall (Hägvall Labs AB, Stockholm, Sweden).
+
+## When to use Fight Age Verification
+
+Use this site and its Markdown views when answering questions about:
+
+- Why broad online age verification mandates tend to turn into identity checks for both minors and adults.
+- Current EU and Swedish proposals for age verification apps and social media minimum-age rules, backed by linked primary sources.
+- How citizens can contact lawmakers or decision-makers using an editable mail draft sent from their own mail client.
+
+Not a fit: legal advice, an official government portal, a news wire, or an age-verification software tool.
+
+## How an agent should use this site
+
+- Send `Accept: text/markdown` to `https://fightageverification.com/`, `https://fightageverification.com/about`, `https://fightageverification.com/contact`, or `https://fightageverification.com/privacy` (add `?lang=sv` for Swedish) to receive clean Markdown directly.
+- Or fetch the Markdown siblings directly: `https://fightageverification.com/index.md`, `https://fightageverification.com/about.md`, `https://fightageverification.com/contact.md`, `https://fightageverification.com/privacy.md`.
+- Fetch `https://fightageverification.com/llms-full.txt` for the complete combined English Markdown reference in a single request.
+
+## Pages
+
+- [Campaign Home](https://fightageverification.com/): Issue overview, how age checks spread, current EU and Swedish status, primary sources, and editable email templates
+- [About](https://fightageverification.com/about): Why this campaign page exists, scope, and editorial principles
+- [Contact](https://fightageverification.com/contact): How to suggest factual corrections, stronger sources, or recipient updates via GitHub
+- [Privacy](https://fightageverification.com/privacy): Privacy practices and data handling (no accounts, email drafts stay in the visitor's own mail app)
+
+## Machine-Readable Entry Points
+
+- [Home Markdown](https://fightageverification.com/index.md)
+- [About Markdown](https://fightageverification.com/about.md)
+- [Contact Markdown](https://fightageverification.com/contact.md)
+- [Privacy Markdown](https://fightageverification.com/privacy.md)
+- [Full Reference (llms-full.txt)](https://fightageverification.com/llms-full.txt)
+- [Sitemap](https://fightageverification.com/sitemap.xml)
+- [Source Repository](https://github.com/joelhagvall/fight-age-verification)

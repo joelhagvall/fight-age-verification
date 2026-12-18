@@ -12,6 +12,65 @@ const metaDescription = dictionaries[defaultLocale].meta.description
 const metaKeywords = dictionaries[defaultLocale].meta.keywords
 const shareImageAlt = dictionaries[defaultLocale].meta.shareImageAlt
 const ogImageUrl = `${siteUrl}/og-image.png`
+const STRUCTURED_DATA = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: metaTitle,
+      description: metaDescription,
+      inLanguage: ['en', 'sv'],
+      publisher: { '@id': `${siteUrl}/#organization` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'Fight Age Verification',
+      alternateName: 'Hägvall Labs AB',
+      url: `${siteUrl}/`,
+      description:
+        'Independent public campaign and information resource on mandatory online age verification and ID requirements in the EU and Sweden, maintained by Joel Hägvall (Hägvall Labs AB, Stockholm).',
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteUrl}/favicon.png`,
+      },
+      email: 'work@joelhagvall.com',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Stockholm',
+        addressCountry: 'SE',
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'work@joelhagvall.com',
+        url: `${siteUrl}/contact`,
+        availableLanguage: ['en', 'sv'],
+      },
+      founder: {
+        '@type': 'Person',
+        name: 'Joel Hägvall',
+        url: 'https://joelhagvall.com/',
+      },
+      sameAs: [
+        'https://github.com/joelhagvall/fight-age-verification',
+        'https://hagvall-labs.com/',
+      ],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${siteUrl}/#webpage`,
+      url: `${siteUrl}/`,
+      name: metaTitle,
+      description: metaDescription,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      about: { '@id': `${siteUrl}/#organization` },
+    },
+  ],
+})
 
 export const Route = createRootRoute({
   head: () => ({
@@ -146,6 +205,16 @@ export const Route = createRootRoute({
         hrefLang: 'x-default',
         href: siteUrl,
       },
+      {
+        rel: 'alternate',
+        type: 'text/markdown',
+        href: '/index.md',
+      },
+      {
+        rel: 'describedby',
+        type: 'text/plain',
+        href: '/llms.txt',
+      },
     ],
   }),
   shellComponent: RootDocument,
@@ -156,6 +225,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang={defaultLocale} className="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA }}
+        />
         <HeadContent />
       </head>
       <body>

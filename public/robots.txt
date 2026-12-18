@@ -1,4 +1,6 @@
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://fightageverification.com/sitemap.xml
+# Agent overview: https://fightageverification.com/llms.txt
